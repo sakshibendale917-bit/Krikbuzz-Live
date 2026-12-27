@@ -1,0 +1,17 @@
+services:
+  - type: web
+    name: krikbuzz-live
+    runtime: python
+    buildCommand: pip install -r requirements.txt
+    startCommand: uvicorn app.main:app --host 0.0.0.0 --port $PORT
+    envVars:
+      - key: APP_SECRET
+        generateValue: true
+      - key: DATABASE_PATH
+        value: /var/data/krikbuzz.db
+      - key: SIMULATOR_INTERVAL_SECONDS
+        value: "3"
+    disk:
+      name: krikbuzz-data
+      mountPath: /var/data
+      sizeGB: 1
